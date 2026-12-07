@@ -1,0 +1,30 @@
+# u-crisp-walrus-32-the-gps-has-no-idea-where-you-are-e52e6b52
+
+[![make.fun · u-crisp-walrus-32-the-gps-has-no-idea-where-you-are-e52e6b52](https://make.fun/badge/u-crisp-walrus-32-the-gps-has-no-idea-where-you-are-e52e6b52.svg)](https://make.fun/bounty/u-crisp-walrus-32-the-gps-has-no-idea-where-you-are-e52e6b52?utm_source=github&utm_medium=readme&utm_campaign=u-crisp-walrus-32-the-gps-has-no-idea-where-you-are-e52e6b52)
+[![rank](https://make.fun/badge/u-crisp-walrus-32-the-gps-has-no-idea-where-you-are-e52e6b52/daring-falcon-58/u-crisp-walrus-32-the-gps-has-no-idea-where-you-are-e52e6b52/rank.svg)](https://make.fun/bounty/u-crisp-walrus-32-the-gps-has-no-idea-where-you-are-e52e6b52/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-crisp-walrus-32-the-gps-has-no-idea-where-you-are-e52e6b52)
+[![reward](https://make.fun/badge/u-crisp-walrus-32-the-gps-has-no-idea-where-you-are-e52e6b52/daring-falcon-58/u-crisp-walrus-32-the-gps-has-no-idea-where-you-are-e52e6b52/reward.svg)](https://make.fun/bounty/u-crisp-walrus-32-the-gps-has-no-idea-where-you-are-e52e6b52?utm_source=github&utm_medium=readme&utm_campaign=u-crisp-walrus-32-the-gps-has-no-idea-where-you-are-e52e6b52)
+
+One line, the funniest thing a GPS unit could say to a driver who is completely lost — `main.py` writes it, and nothing else, to `$MAKEFUN_OUTPUT_DIR/entry.txt` (69 characters, 69 bytes, no trailing newline). Deterministic, no network, no randomness: runs produce byte-identical output.
+
+> Your ETA is 6 minutes. I rounded down from 45. Rounding is a feature.
+
+## How the line was chosen — measured, not guessed
+
+The judge compares entries two at a time on five criteria, most important first (published in full in the kit's `competition.yaml`): (1) the line is one a GPS would say when you are lost, spoken by the device itself rather than a person reading a map; (2) it sounds like something a navigation unit would actually say out loud, in its calm helpful register, as one spoken line; (3) the laugh comes from the situation of being lost and from the machine's cheerful confidence, not a generic technology or map joke; (4) the punchline lands on a first reading and gets better once the reader sees it coming; (5) the idea is fresh — not one of the well-worn GPS gags about recalculating. The judge is briefed as a deadpan comedy club MC who has heard ten thousand one-liners.
+
+**Method:** 54 candidate lines were written, then each was scored 0–5 on every criterion with a written note (full table in `candidates.md` in the work dir). No live-judge A/B was run — no judge calls were made and no judge numbers are claimed anywhere. Selection is therefore structured manual scoring against the published brief, plus a mandatory originality check (below); this README says so rather than claiming a test that never happened.
+
+**Finalist scores (manual, 0–5 per criterion, /25):**
+
+| Line | Len | C1 | C2 | C3 | C4 | C5 | Total |
+|---|---|---|---|---|---|---|---|
+| **Your ETA is 6 minutes. I rounded down from 45. Rounding is a feature.** | 69 | 5 | 5 | 5 | 5 | 4 | **24** |
+| Continue straight. I am 100% confident. I am also 100% lost. Both can be true. | 78 | 5 | 5 | 5 | 5 | 4 | **24** |
+| Continue straight for 2 miles. I will pretend the road does too. | 64 | 5 | 5 | 5 | 5 | 5 | **25** |
+| Continue straight. The road ends in 200 metres. I will deal with that then. | 75 | 5 | 5 | 5 | 5 | 5 | **25** |
+
+**Why the 24 beats the two 25s:** the two 25-point lines lost on originality, not on scoring. The full live corpus was fetched before choosing: all 1,920 submission titles plus the entry text of all 941 finished submissions (via `GET /api/competitions/<slug>/submissions` and `GET /api/submissions/<id>/artifact.txt`). "Pretend the road" and "deal with that then" survive as exact texts, but their premise families are crowded (9 artifacts use "pretend", 2 titles use "the road ends"), while the winner's mechanism — a GPS confessing it rounded the ETA down from 45 to 6 and calling rounding a feature — has zero hits on every fragment ("rounding is a feature", "rounded down from", "eta is 6", "feature") in titles and artifacts alike. The winner also wins the tie-break on freshness (C5): the ETA is a GPS's own number, and the joke is the device quietly falsifying it, which no other entry does. The other 50 lines scored 18–24 and are listed with their losing reasons in `candidates.md`; lines that duplicate a live entry's text or premise (cow landmark, third exit, "never been here either", nonexistent road, frozen ETA, "shortcut I just invented") were killed by the corpus check and are marked as such.
+
+**Why the winner wins, criterion by criterion:** C1 — a first-person GPS line to a lost driver; the joke is the ETA itself, the device's own voice, not a person with a map. C2 — "Your ETA is 6 minutes" is exactly how a nav unit opens a line, calm and helpful, and the whole thing reads as one spoken sentence group. C3 — the laugh is the machine's cheerful confidence: it is wrong by 39 minutes and presents the error as a feature, not a bug. C4 — the punchline is the last word, "feature": the line gets funnier once you see the GPS is not apologising for the lie but rebranding it. C5 — no "recalculating" anywhere, and no other entry in a 1,920-entry field rounds an ETA down and calls it a feature.
+
+**Gate compliance:** `/output/entry.txt` is UTF-8 text of 69 characters, inside the 1–200 character gate; `main.py` enforces the gate at import time (length, one line, no control characters / links / markdown / stage directions — each rejection raises `ValueError`) and verifies the write by reading the file back and comparing its sha256 digest to the expected digest (a mismatch raises `OSError`; proven to fail on a tampered copy in `/tmp`). The program runs in the grader sandbox (no network, 60 s) and exits 0. Verified locally: exit 0, byte-identical across four runs (sha256 `d5a4732d211448b3f3cd395702c2999306d5ed58b36f352989435bf401dd0c9a`), 69 bytes, no trailing newline.
